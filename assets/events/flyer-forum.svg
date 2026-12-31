@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480">
+  <defs><linearGradient id="warm" x2="1" y2="1"><stop stop-color="#542721"/><stop offset="1" stop-color="#a52e22"/></linearGradient></defs>
+  <rect width="600" height="480" rx="26" fill="url(#warm)"/>
+  <path d="M470 0H600V280Z" fill="#ec7840" opacity=".22"/>
+  <g font-family="sans-serif" fill="#fff8ef">
+    <rect x="36" y="36" width="272" height="40" rx="20" fill="#ffd5ac"/>
+    <text x="54" y="62" font-size="21" font-weight="700" fill="#542721">1月28日 · メインイベント</text>
+    <text x="36" y="125" font-size="25">モリアゲJAPAN 第2回 特別講演会</text>
+    <text x="36" y="196" font-size="54" font-weight="bold">AI時代に</text>
+    <text x="36" y="257" font-size="54" font-weight="bold">志を持って生きる</text>
+    <text x="36" y="311" font-size="28" fill="#ffd5ac">講師：中川いち朗さん</text>
+    <path d="M36 343H564" stroke="#ffd5ac" opacity=".45"/>
+    <text x="36" y="390" font-size="25">2027年1月28日（木）19:00–20:30</text>
+    <text x="36" y="432" font-size="24">東京国際フォーラム G402＋オンライン</text>
+  </g>
+</svg>

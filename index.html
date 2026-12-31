@@ -53,6 +53,9 @@
   .tabs button:hover, .tabs button.active { background: var(--accent-soft); color: var(--accent); }
   :focus-visible { outline: 2px solid #bc4e31; outline-offset: 3px; }
   .topbar .btn { margin: 0; white-space: nowrap; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; }
+  .topbar-social { display: inline-flex; align-items: center; gap: 5px; padding: 6px; white-space: nowrap; }
+  .topbar-social svg { width: 20px; height: 20px; flex: none; }
 
   main { max-width: 1240px; margin: 0 auto; padding: 26px 18px 72px; }
   .page { display: none; }
@@ -99,8 +102,10 @@
   }
   .countdown .num { display: block; font-size: 1.45rem; font-weight: 900; line-height: 1.15; }
   .countdown .lbl { font-size: .72rem; color: var(--muted); }
-  .progress-wrap { background: #ffffff29; border-radius: 999px; height: 6px; overflow: hidden; margin: 8px 0; }
-  .progress-bar { background: #ffd5ac; height: 100%; width: 2%; border-radius: 999px; }
+  .progress-wrap { display: block; appearance: none; width: 100%; border: 0; background: #ffffff29; border-radius: 999px; height: 6px; overflow: hidden; margin: 8px 0; color: #ffd5ac; }
+  .progress-wrap::-webkit-progress-bar { background: transparent; }
+  .progress-wrap::-webkit-progress-value { background: #ffd5ac; }
+  .progress-wrap::-moz-progress-bar { background: #ffd5ac; }
   .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
   .btn {
@@ -140,8 +145,14 @@
   .event-details { display: grid; gap: 4px; overflow-wrap: anywhere; }
   .event-details .btn, .event-details .text-link { justify-self: start; margin-top: 6px; text-align: left; }
   .event-details .text-link { text-decoration: underline; text-underline-offset: 3px; }
-  .event-flyer { display: grid; gap: 4px; justify-self: start; width: min(100%, 188px); margin: 8px 0 2px; color: var(--accent); font-size: .8rem; }
+  .event-flyer { display: grid; gap: 4px; width: min(100%, 220px); margin: 0 0 8px; color: var(--accent); font-size: .8rem; }
   .event-flyer img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  .hero-card .event-flyer { color: #ffd5ac; }
+  .event-guest { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .event-guest img { border-radius: 50%; object-fit: cover; }
+  .event-details .event-guest .text-link { margin: 0; }
+  .event-fee, .milestone-summary { font-weight: 800; color: var(--accent); }
+  .event-section-title { margin: 12px 0 0; }
   .place { color: var(--muted); font-size: .88rem; }
 
   .grid-2, .grid-3, .members-grid { display: grid; gap: 16px; }
@@ -154,7 +165,11 @@
   .tile { padding: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 180px; }
   .tile h3 { font-size: 1.02rem; }
   .tile p { color: var(--muted); font-size: .88rem; flex: 1; }
+  .material-preview { display: grid; width: 100%; gap: 6px; margin-block: 4px; color: var(--accent); font-size: .8rem; font-weight: 700; text-underline-offset: 3px; }
+  .material-preview img { display: block; width: 100%; height: clamp(175px, 30vw, 224px); object-fit: contain; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); }
   .member img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; cursor: pointer; display: block; background: #eee; }
+  .member a { display: block; }
+  .member a:focus-visible { outline-offset: -3px; }
   .member figcaption { padding: 10px 10px 12px; }
   .member figcaption strong { display: block; font-size: .9rem; }
   .member figcaption span { display: block; color: var(--muted); font-size: .74rem; margin-top: 2px; }
@@ -203,12 +218,15 @@
   .form-group .video-card { max-width: 820px; }
 
   footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 16px 36px; }
-  #modal { display: none; position: fixed; inset: 0; background: rgba(28, 14, 10, .86); z-index: 80; align-items: center; justify-content: center; padding: 20px; }
-  #modal img { max-width: 92vw; max-height: 92vh; border-radius: 14px; }
+  #modal { position: fixed; inset: 0; margin: auto; border: 0; background: transparent; overflow: visible; max-width: 92vw; }
+  #modal::backdrop { background: rgba(28, 14, 10, .86); }
+  #modal img { display: block; max-width: 92vw; max-height: 80vh; border-radius: 14px; }
+  #modal form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
 
   @media (max-width: 980px) {
     .topbar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 8px 14px; }
-    .topbar > .btn { grid-column: 2; grid-row: 1; }
+    .topbar-actions { grid-column: 2; grid-row: 1; }
+    .topbar-social span { display: none; }
     .tabs { grid-column: 1 / -1; grid-row: 2; justify-content: center; flex-wrap: wrap; }
     .split, .grid-2, .grid-3, .hosts { grid-template-columns: 1fr; }
     .split { gap: 16px; }
@@ -222,7 +240,7 @@
     .brand { gap: 6px; }
     .brand strong { font-size: .82rem; }
     .brand img { width: 30px; height: 30px; }
-    .topbar > .btn { font-size: .76rem; padding: 8px 10px; }
+    .topbar-actions .btn { font-size: .76rem; padding: 8px 10px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .tabs button { padding: 7px 3px; font-size: .78rem; }
     .card { padding: 14px; }
@@ -249,7 +267,13 @@
     <button data-tab="forms">フォーム</button>
     <button data-tab="signups">集客状況</button>
   </nav>
-  <button class="btn" type="button" data-tab="forms">フォーラム申込</button>
+  <div class="topbar-actions">
+    <a class="topbar-social text-link" href="https://www.instagram.com/moriage.japan/" target="_blank" rel="noopener" aria-label="公式Instagram @moriage.japan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      <span>@moriage.japan</span>
+    </a>
+    <a class="btn" href="https://luma.com/6f5mgkc0" aria-label="1月28日フォーラムにLumaで申し込む">フォーラム申込 ↗</a>
+  </div>
 </header>
 
 <main>
@@ -270,7 +294,7 @@
           <p class="meta">2027年1月28日（木）開場18:30／講演19:00–20:30｜東京国際フォーラム G402＋オンライン</p>
           <p class="meta forum-format">会場・オンライン参加／学生向けチケットあり</p>
           <div class="hero-actions">
-            <a class="btn" href="#form-apply">チケット申込へ</a>
+            <a class="btn" href="https://luma.com/6f5mgkc0">Lumaでチケット申込 ↗</a>
             <a class="btn ghost" href="#main-event">講演会の詳細</a>
           </div>
           <div class="countdown">
@@ -279,8 +303,8 @@
             <div class="unit"><span class="num" id="cd-m">-</span><span class="lbl">分</span></div>
             <div class="unit"><span class="num" id="cd-s">-</span><span class="lbl">秒</span></div>
           </div>
-          <div class="progress-wrap"><div class="progress-bar"></div></div>
-          <p class="meta">申込 12名／申込目標 600名</p>
+          <progress class="progress-wrap" id="home-progress" max="600" value="13" aria-label="最終目標600名に対する申込進捗"></progress>
+          <p class="meta">申込<span data-signup-count="total">13名</span>／目標600名</p>
         </article>
 
         <article class="card">
@@ -340,10 +364,13 @@
           <h2>いまの集客</h2>
           <p class="meta" style="margin:8px 0 12px;">1/28フォーラムの申込状況です。</p>
           <div class="stats" style="grid-template-columns:1fr 1fr; margin:0;">
-            <div class="stat"><span class="n">12名</span>申込合計</div>
+            <div class="stat"><span class="n" data-signup-count="total">13名</span>申込合計</div>
             <div class="stat"><span class="n">600名</span>申込目標</div>
           </div>
-          <button class="btn ghost" type="button" data-tab="signups" style="margin-top:14px;">集客状況を見る</button>
+          <div class="hero-actions">
+            <a class="btn" href="https://luma.com/6f5mgkc0">Lumaで申し込む ↗</a>
+            <button class="btn ghost" type="button" data-tab="signups">集客状況を見る</button>
+          </div>
         </section>
       </aside>
     </div>
@@ -360,112 +387,132 @@
           <h2 id="main-event-title">AI時代に志を持って生きる</h2>
           <p class="meta">講師：中川いち朗さん（元シスコシステムズ代表執行役員社長）</p>
         </div>
-        <img class="forum-portrait" src="assets/events/nakagawa.jpg" width="302" height="302" alt="講師の中川いち朗さん">
+        <a class="event-flyer" href="assets/events/flyer-forum.svg" data-preview>
+          <img src="assets/events/flyer-forum.svg" width="600" height="480" alt="" loading="lazy">
+          特別講演会の案内を拡大
+        </a>
       </div>
       <p class="meta">開場18:30／講演19:00–20:30</p>
       <p class="meta">東京国際フォーラム G402＋オンライン</p>
       <p class="meta">現地：一般 ¥2,000／高校生 ¥1,000 · オンライン：一般 ¥1,000／学生無料</p>
       <p class="meta">書籍付きチケットや最新の料金・受付状況は、Lumaの申込ページでご確認ください。</p>
-      <div class="hero-actions"><a class="btn" href="#form-apply">チケット申込へ</a></div>
+      <div class="hero-actions"><a class="btn" href="https://luma.com/6f5mgkc0">Lumaでチケット申込 ↗</a></div>
     </article>
     <h2 class="event-list-title">その他のイベント</h2>
     <div class="event-list">
       <article class="card event-card">
         <time class="evrow__date" datetime="2027-01-05"><i>1月</i><b>5<small>火</small></b></time>
         <div class="event-details">
+        <a class="event-flyer" href="assets/events/flyer-koryukai.png" data-preview>
+          <img src="assets/events/flyer-koryukai.png" alt="" width="815" height="1024" loading="lazy">
+          交流会4日程のチラシを拡大
+        </a>
         <h3>Raiki交流会</h3>
         <p class="place">20:00–22:00 · 早稲田駅 · 主催：モリアゲJAPAN</p>
         <p>みんなで作って食べて、ゲームもする交流会。どなたでも参加できます（15〜20名まで）。</p>
-        <a class="event-flyer" href="assets/events/raiki-meetups.jpg" target="_blank" rel="noopener">
-          <img src="assets/events/raiki-meetups.jpg" alt="" width="815" height="1024" loading="lazy">
-          交流会4日程のチラシを拡大 ↗
-        </a>
+        <p>こうきさん（KOKI）も参加！山元来輝とYouTube動画の撮影も行います。</p>
+        <div class="event-guest">
+          <img src="assets/koki-face.png" width="40" height="40" alt="" loading="lazy">
+          <a class="text-link" href="https://www.instagram.com/kokitakeuchii/" target="_blank" rel="noopener">こうきさん（KOKI） · Instagram ↗</a>
+        </div>
         <a class="text-link" href="https://calendar.app.google/7tZLFuqW7Efyb3xM8" target="_blank" rel="noopener">参加・出欠確認（Googleカレンダー）</a>
         </div>
       </article>
       <article class="card event-card">
         <time class="evrow__date" datetime="2027-01-06"><i>1月</i><b>6<small>水</small></b></time>
         <div class="event-details">
+        <a class="event-flyer" href="assets/events/flyer-mokumoku.png" data-preview>
+          <img src="assets/events/flyer-mokumoku.png" alt="" width="664" height="836" loading="lazy">
+          黙々集客会のチラシを拡大
+        </a>
         <h3>黙々集客会</h3>
         <p class="place">21:00–22:00 · Google Meet · 主催：モリアゲJAPAN</p>
         <p>1/28フォーラムの集客をみんなで進める会。最初の10分は雑談、30分は集客、最後の20分は雑談です。</p>
-        <a class="event-flyer" href="assets/events/mokumoku.png" target="_blank" rel="noopener">
-          <img src="assets/events/mokumoku.png" alt="" width="664" height="836" loading="lazy">
-          黙々集客会のチラシを拡大 ↗
-        </a>
         </div>
       </article>
       <article class="card event-card">
         <time class="evrow__date" datetime="2027-01-08"><i>1月</i><b>8<small>金</small></b></time>
         <div class="event-details">
+        <a class="event-flyer" href="assets/events/flyer-ayaka.jpg" data-preview>
+          <img src="assets/events/flyer-ayaka.jpg" alt="" width="818" height="1024" loading="lazy">
+          一時帰国祭のチラシを拡大
+        </a>
         <h3>一時帰国祭（Ayaka帰国祭）</h3>
         <p class="place">19:30–22:30 · 武蔵浦和レンタルスペース（駅から徒歩5分）· 定員20名</p>
         <p>モリアゲメンバーの杉山絢香さんの帰国をお祝いする会。登壇は山元来輝さん・木村のぞみさん・杉山絢香さんの3名。</p>
-        <a class="event-flyer" href="assets/events/ayaka-return.jpg" target="_blank" rel="noopener">
-          <img src="assets/events/ayaka-return.jpg" alt="" width="818" height="1024" loading="lazy">
-          一時帰国祭のチラシを拡大 ↗
-        </a>
         <a class="text-link" href="https://tally.so/r/6DRQpO" target="_blank" rel="noopener">参加申込（Tallyフォーム）↗</a>
         </div>
       </article>
       <article class="card event-card">
         <time class="evrow__date" datetime="2027-01-09"><i>1月</i><b>9<small>土</small></b></time>
         <div class="event-details">
+        <a class="event-flyer" href="assets/events/flyer-koryukai.png" data-preview>
+          <img src="assets/events/flyer-koryukai.png" alt="" width="815" height="1024" loading="lazy">
+          交流会4日程のチラシを拡大
+        </a>
         <p class="eyebrow">17:00–22:00</p>
         <h3>Raiki交流会</h3>
         <p class="place">武蔵浦和レンタルスペース</p>
         <p>みんなで作って食べて、ゲームもする交流会。どなたでも参加できます。</p>
-        <a class="event-flyer" href="assets/events/raiki-meetups.jpg" target="_blank" rel="noopener">
-          <img src="assets/events/raiki-meetups.jpg" alt="" width="815" height="1024" loading="lazy">
-          交流会4日程のチラシを拡大 ↗
-        </a>
         <a class="text-link" href="https://calendar.app.google/zQtAwafr78QK7ey59" target="_blank" rel="noopener">詳細・出欠確認（Googleカレンダー）</a>
         </div>
       </article>
       <article class="card event-card">
         <time class="evrow__date" datetime="2027-01-10"><i>1月</i><b>10<small>日</small></b></time>
         <div class="event-details">
+        <a class="event-flyer" href="assets/events/flyer-sota.png" data-preview>
+          <img src="assets/events/flyer-sota.png" alt="" width="819" height="1024" loading="lazy">
+          インスタライブのチラシを拡大
+        </a>
         <h3>あべそうた Instagram Live「モリアゲJAPANについて」</h3>
         <p class="place">21:00–22:00 · Instagram Live · @raiki_aer</p>
         <p>ゲストは阿部蒼大（あべそうた）さん。モリアゲJAPANについて話します。</p>
-        <a class="event-flyer" href="assets/events/instagram-live.png" target="_blank" rel="noopener">
-          <img src="assets/events/instagram-live.png" alt="" width="819" height="1024" loading="lazy">
-          インスタライブのチラシを拡大 ↗
-        </a>
         <a class="text-link" href="https://www.instagram.com/raiki_aer/" target="_blank" rel="noopener">配信アカウントを開く ↗</a>
         </div>
       </article>
       <article class="card event-card">
         <time class="evrow__date" datetime="2027-01-23"><i>1月</i><b>23<small>土</small></b></time>
         <div class="event-details">
+        <a class="event-flyer" href="assets/events/flyer-koryukai.png" data-preview>
+          <img src="assets/events/flyer-koryukai.png" alt="" width="815" height="1024" loading="lazy">
+          交流会4日程のチラシを拡大
+        </a>
         <p class="eyebrow">17:00–21:00</p>
         <h3>Raiki交流会</h3>
         <p class="place">武蔵浦和駅</p>
         <p>みんなで作って食べて、ゲームもする交流会。どなたでも参加できます。</p>
-        <a class="event-flyer" href="assets/events/raiki-meetups.jpg" target="_blank" rel="noopener">
-          <img src="assets/events/raiki-meetups.jpg" alt="" width="815" height="1024" loading="lazy">
-          交流会4日程のチラシを拡大 ↗
-        </a>
         <a class="text-link" href="https://calendar.app.google/DGuTahf8FqiTwS8r5" target="_blank" rel="noopener">詳細・出欠確認（Googleカレンダー）</a>
         </div>
       </article>
       <article class="card event-card">
         <time class="evrow__date" datetime="2027-01-31"><i>1月</i><b>31<small>日</small></b></time>
         <div class="event-details">
+        <a class="event-flyer" href="assets/events/flyer-koryukai.png" data-preview>
+          <img src="assets/events/flyer-koryukai.png" alt="" width="815" height="1024" loading="lazy">
+          交流会4日程のチラシを拡大
+        </a>
         <p class="eyebrow">18:00–22:00</p>
         <h3>モリアゲJAPAN 交流会</h3>
         <p class="place">武蔵浦和駅</p>
-        <p>作って食べる交流会。場所代 ¥2,000。</p>
-        <a class="event-flyer" href="assets/events/raiki-meetups.jpg" target="_blank" rel="noopener">
-          <img src="assets/events/raiki-meetups.jpg" alt="" width="815" height="1024" loading="lazy">
-          交流会4日程のチラシを拡大 ↗
-        </a>
+        <p>作って食べる交流会。</p>
+        <p class="event-fee">場所代 ¥2,000</p>
         <a class="text-link" href="https://calendar.app.google/PXcq5LrUCPKJ6TV16" target="_blank" rel="noopener">詳細・出欠確認（Googleカレンダー）</a>
         </div>
       </article>
-      <article class="card">
-        <h2>メンバーが募集したイベント</h2>
-        <p class="empty">現在募集中のイベントはありません</p>
+      <h2 class="event-list-title event-section-title">メンバーが募集したイベント</h2>
+      <article class="card event-card">
+        <time class="evrow__date" datetime="2027-01-17"><i>1月</i><b>17<small>日</small></b></time>
+        <div class="event-details">
+          <a class="event-flyer" href="assets/events/flyer-expo.jpg" data-preview>
+            <img src="assets/events/flyer-expo.jpg" width="723" height="1024" alt="" loading="lazy">
+            共創EXPOのチラシを拡大
+          </a>
+          <h3>共創EXPO</h3>
+          <p class="place">12:00–18:45 · TiB（Tokyo Innovation Base）</p>
+          <p class="place">主催：岸田宗将（モリアゲメンバー）</p>
+          <p>学生団体No.1決定戦、テーマ別Meet Up、学生団体AWARD 2026、KING OF LUCK 2027（賞金10万円）など。</p>
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdt4zNtEmO-ThgSHi8a3-q74wxdt330cpZIvjHciX-A14kaJQ/viewform" target="_blank" rel="noopener">参加申込（Googleフォーム）</a>
+        </div>
       </article>
     </div>
   </section>
@@ -477,26 +524,47 @@
       <article class="tile">
         <h3>スポンサー提案資料 v5（企業向け）</h3>
         <p>企業向けのスポンサー提案資料（最終版・18ページ）。プランはブロンズ ¥30,000／シルバー ¥50,000／ゴールド ¥100,000。</p>
-        <a class="btn" href="assets/docs/sponsor-general.pdf" target="_blank" rel="noopener">PDFを開く</a>
+        <a class="material-preview" href="assets/docs/sponsor-general-cover.webp" data-preview aria-label="企業向けスポンサー提案資料の1ページ目を拡大">
+          <img src="assets/docs/sponsor-general-cover.webp" width="900" height="506" alt="企業向けスポンサー提案資料の1ページ目" loading="lazy">
+          <span>1ページ目を拡大</span>
+        </a>
+        <a class="btn" href="assets/docs/sponsor-general.pdf" download aria-label="企業向けスポンサー提案資料をPDFでダウンロード">PDFをダウンロード</a>
       </article>
       <article class="tile">
         <h3>スポンサー提案資料 v5（個人向け）</h3>
         <p>個人向けのスポンサー提案資料（最終版・9ページ）。個人プラン ¥3,000／¥5,000／¥10,000。</p>
-        <a class="btn" href="assets/docs/sponsor-personal.pdf" target="_blank" rel="noopener">PDFを開く</a>
+        <a class="material-preview" href="assets/docs/sponsor-personal-cover.webp" data-preview aria-label="個人向けスポンサー提案資料の1ページ目を拡大">
+          <img src="assets/docs/sponsor-personal-cover.webp" width="900" height="507" alt="個人向けスポンサー提案資料の1ページ目" loading="lazy">
+          <span>1ページ目を拡大</span>
+        </a>
+        <a class="btn" href="assets/docs/sponsor-personal.pdf" download aria-label="個人向けスポンサー提案資料をPDFでダウンロード">PDFをダウンロード</a>
       </article>
       <article class="tile">
         <h3>メンバー募集フライヤー</h3>
         <p>モリアゲメンバー募集用のフライヤー。興味のある人がいたら声をかけてください。</p>
-        <a class="btn" href="assets/docs/recruit-flyer.pdf" target="_blank" rel="noopener">PDFを開く</a>
+        <a class="material-preview" href="assets/docs/recruit-flyer.png" data-preview>
+          <img src="assets/docs/recruit-flyer.png" alt="メンバー募集フライヤー" width="819" height="1024" loading="lazy">
+          <span>フライヤーを拡大</span>
+        </a>
+        <a class="btn" href="assets/docs/recruit-flyer.pdf" download aria-label="メンバー募集フライヤーをPDFでダウンロード">PDFをダウンロード</a>
       </article>
       <article class="tile">
         <h3>メンバー紹介資料</h3>
         <p>モリアゲメンバー一人ずつの紹介フライヤー（赤／オレンジ版）。「メンバー」タブからも一人ずつ確認できます。</p>
-        <a class="btn" href="assets/docs/member-profiles.pdf" target="_blank" rel="noopener">PDFを開く</a>
+        <a class="material-preview" href="assets/docs/member-profiles-cover.webp" data-preview aria-label="メンバー紹介資料の1ページ目を拡大">
+          <img src="assets/docs/member-profiles-cover.webp" width="637" height="900" alt="メンバー紹介資料の1ページ目" loading="lazy">
+          <span>1ページ目を拡大</span>
+        </a>
+        <a class="btn" href="assets/docs/member-profiles.pdf" download aria-label="メンバー紹介資料をPDFでダウンロード">PDFをダウンロード</a>
       </article>
       <article class="tile">
         <h3>1/28フォーラム 告知文セット</h3>
-        <p>告知に使える案内文です。申込先はLuma（https://luma.com/6f5mgkc0）、料金は現行の内容に読み替えてご利用ください。必要な人は運営（山元来輝）まで。</p>
+        <p>告知に使える案内文です。料金はLumaの最新情報をご確認ください。案内文が必要な方は運営（山元来輝）まで。</p>
+        <a class="material-preview" href="assets/events/flyer-forum.svg" data-preview>
+          <img src="assets/events/flyer-forum.svg" width="600" height="480" alt="1/28フォーラムの告知画像" loading="lazy">
+          <span>告知画像を拡大</span>
+        </a>
+        <a class="btn ghost" href="https://luma.com/6f5mgkc0">1/28フォーラムの申込ページ ↗</a>
       </article>
     </div>
   </section>
@@ -509,37 +577,37 @@
       <div class="host"><img src="assets/kosuke.jpg" alt="鈴木孝輔"><div><strong>鈴木孝輔</strong><span>共同代表／Japalent CEO</span></div></div>
     </div>
     <div class="members-grid">
-      <figure class="member"><img src="assets/members/nana.jpg" alt="伊勢上奈々の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>伊勢上奈々</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/kenji.jpg" alt="阿部賢治の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>阿部賢治</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/karin.jpg" alt="青谷かりんの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>青谷かりん</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/ayaka.jpg" alt="杉山絢香の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>杉山絢香</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/nozomi.jpg" alt="木村のぞみの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>木村のぞみ</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/takuya.jpg" alt="古賀拓也の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>古賀拓也</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/ryusei.jpg" alt="蛭田流星の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>蛭田流星</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/mizuki.jpg" alt="梅田みずきの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>梅田みずき</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/airi.jpg" alt="松本愛里の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>松本愛里</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/koichi.jpg" alt="原光一の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>原光一</strong><span>Notionアンバサダー／不動産仲介</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/hito.jpg" alt="岩佐ひとの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>岩佐ひと</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/kenshin.jpg" alt="広川けんしんの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>広川けんしん</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/takuto.jpg" alt="野呂拓翔の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>野呂拓翔</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/kohei.jpg" alt="高司康平の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>高司康平</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/takahiko.jpg" alt="佐久間高彦の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>佐久間高彦</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/yuki.jpg" alt="Yuki Yoshidaの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>Yuki Yoshida</strong></figcaption></figure>
-      <figure class="member"><img src="assets/members/kiko.jpg" alt="今城喜子の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>今城喜子</strong><span>甲南女子大学・医療栄養学部</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/taisei.jpg" alt="Taisei OKAMOTOの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>Taisei OKAMOTO</strong><span>鹿児島大学／(株)The Beginning CEO</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/sosuke.jpg" alt="岸田宗将の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>岸田宗将</strong><span>太陽の応援団 団長・360YUMEMI総合ディレクター</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/himi.jpg" alt="三村陽海の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>三村陽海</strong><span>学生団体BeLong共同代表</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/tokiyo.jpg" alt="Tokiyo Nishizawaの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>Tokiyo Nishizawa</strong><span>Ensign College／EdFuture</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/saki.jpg" alt="野上咲の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>野上咲</strong><span>Ensign College</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/shogo.jpg" alt="高山翔伍の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>高山翔伍</strong><span>東京理科大学</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/hiroki.jpg" alt="森ひろきの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>森ひろき</strong><span>@businesscontest_king 代表</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/sota.jpg" alt="sota kumekawaの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>sota kumekawa</strong><span>高校生・起業家志望</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/soh.jpg" alt="Soh Kawabataの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>Soh Kawabata</strong><span>一般社団法人Returnees Hotline代表理事</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/kotaro.jpg" alt="大野康太郎の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>大野康太郎</strong><span>文化学園大学杉並高校ILコース1期生</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/takuyo.jpg" alt="Takuyo Nagataの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>Takuyo Nagata</strong><span>東京大学経済学部4年</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/rikopin.jpg" alt="リコピンの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>リコピン</strong><span>東京農業大学3年</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/rino.jpg" alt="奥出凛乃の紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>奥出凛乃</strong><span>イベント会社勤務</span></figcaption></figure>
-      <figure class="member"><img src="assets/members/ichiro.jpg" alt="Ichiroの紹介フライヤー" loading="lazy" onclick="openModal(this.src)"><figcaption><strong>Ichiro</strong><span>早稲田大学国際教養学部3年</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/nana.jpg" data-preview aria-label="伊勢上奈々の紹介フライヤーを拡大"><img src="assets/members/nana.jpg" alt="伊勢上奈々の紹介フライヤー" loading="lazy"></a><figcaption><strong>伊勢上奈々</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/kenji.jpg" data-preview aria-label="阿部賢治の紹介フライヤーを拡大"><img src="assets/members/kenji.jpg" alt="阿部賢治の紹介フライヤー" loading="lazy"></a><figcaption><strong>阿部賢治</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/karin.jpg" data-preview aria-label="青谷かりんの紹介フライヤーを拡大"><img src="assets/members/karin.jpg" alt="青谷かりんの紹介フライヤー" loading="lazy"></a><figcaption><strong>青谷かりん</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/ayaka.jpg" data-preview aria-label="杉山絢香の紹介フライヤーを拡大"><img src="assets/members/ayaka.jpg" alt="杉山絢香の紹介フライヤー" loading="lazy"></a><figcaption><strong>杉山絢香</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/nozomi.jpg" data-preview aria-label="木村のぞみの紹介フライヤーを拡大"><img src="assets/members/nozomi.jpg" alt="木村のぞみの紹介フライヤー" loading="lazy"></a><figcaption><strong>木村のぞみ</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/takuya.jpg" data-preview aria-label="古賀拓也の紹介フライヤーを拡大"><img src="assets/members/takuya.jpg" alt="古賀拓也の紹介フライヤー" loading="lazy"></a><figcaption><strong>古賀拓也</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/ryusei.jpg" data-preview aria-label="蛭田流星の紹介フライヤーを拡大"><img src="assets/members/ryusei.jpg" alt="蛭田流星の紹介フライヤー" loading="lazy"></a><figcaption><strong>蛭田流星</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/mizuki.jpg" data-preview aria-label="梅田みずきの紹介フライヤーを拡大"><img src="assets/members/mizuki.jpg" alt="梅田みずきの紹介フライヤー" loading="lazy"></a><figcaption><strong>梅田みずき</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/airi.jpg" data-preview aria-label="松本愛里の紹介フライヤーを拡大"><img src="assets/members/airi.jpg" alt="松本愛里の紹介フライヤー" loading="lazy"></a><figcaption><strong>松本愛里</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/koichi.jpg" data-preview aria-label="原光一の紹介フライヤーを拡大"><img src="assets/members/koichi.jpg" alt="原光一の紹介フライヤー" loading="lazy"></a><figcaption><strong>原光一</strong><span>Notionアンバサダー／不動産仲介</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/hito.jpg" data-preview aria-label="岩佐ひとの紹介フライヤーを拡大"><img src="assets/members/hito.jpg" alt="岩佐ひとの紹介フライヤー" loading="lazy"></a><figcaption><strong>岩佐ひと</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/kenshin.jpg" data-preview aria-label="広川けんしんの紹介フライヤーを拡大"><img src="assets/members/kenshin.jpg" alt="広川けんしんの紹介フライヤー" loading="lazy"></a><figcaption><strong>広川けんしん</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/takuto.jpg" data-preview aria-label="野呂拓翔の紹介フライヤーを拡大"><img src="assets/members/takuto.jpg" alt="野呂拓翔の紹介フライヤー" loading="lazy"></a><figcaption><strong>野呂拓翔</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/kohei.jpg" data-preview aria-label="高司康平の紹介フライヤーを拡大"><img src="assets/members/kohei.jpg" alt="高司康平の紹介フライヤー" loading="lazy"></a><figcaption><strong>高司康平</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/takahiko.jpg" data-preview aria-label="佐久間高彦の紹介フライヤーを拡大"><img src="assets/members/takahiko.jpg" alt="佐久間高彦の紹介フライヤー" loading="lazy"></a><figcaption><strong>佐久間高彦</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/yuki.jpg" data-preview aria-label="Yuki Yoshidaの紹介フライヤーを拡大"><img src="assets/members/yuki.jpg" alt="Yuki Yoshidaの紹介フライヤー" loading="lazy"></a><figcaption><strong>Yuki Yoshida</strong></figcaption></figure>
+      <figure class="member"><a href="assets/members/kiko.jpg" data-preview aria-label="今城喜子の紹介フライヤーを拡大"><img src="assets/members/kiko.jpg" alt="今城喜子の紹介フライヤー" loading="lazy"></a><figcaption><strong>今城喜子</strong><span>甲南女子大学・医療栄養学部</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/taisei.jpg" data-preview aria-label="Taisei OKAMOTOの紹介フライヤーを拡大"><img src="assets/members/taisei.jpg" alt="Taisei OKAMOTOの紹介フライヤー" loading="lazy"></a><figcaption><strong>Taisei OKAMOTO</strong><span>鹿児島大学／(株)The Beginning CEO</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/sosuke.jpg" data-preview aria-label="岸田宗将の紹介フライヤーを拡大"><img src="assets/members/sosuke.jpg" alt="岸田宗将の紹介フライヤー" loading="lazy"></a><figcaption><strong>岸田宗将</strong><span>太陽の応援団 団長・360YUMEMI総合ディレクター</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/himi.jpg" data-preview aria-label="三村陽海の紹介フライヤーを拡大"><img src="assets/members/himi.jpg" alt="三村陽海の紹介フライヤー" loading="lazy"></a><figcaption><strong>三村陽海</strong><span>学生団体BeLong共同代表</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/tokiyo.jpg" data-preview aria-label="Tokiyo Nishizawaの紹介フライヤーを拡大"><img src="assets/members/tokiyo.jpg" alt="Tokiyo Nishizawaの紹介フライヤー" loading="lazy"></a><figcaption><strong>Tokiyo Nishizawa</strong><span>Ensign College／EdFuture</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/saki.jpg" data-preview aria-label="野上咲の紹介フライヤーを拡大"><img src="assets/members/saki.jpg" alt="野上咲の紹介フライヤー" loading="lazy"></a><figcaption><strong>野上咲</strong><span>Ensign College</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/shogo.jpg" data-preview aria-label="高山翔伍の紹介フライヤーを拡大"><img src="assets/members/shogo.jpg" alt="高山翔伍の紹介フライヤー" loading="lazy"></a><figcaption><strong>高山翔伍</strong><span>東京理科大学</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/hiroki.jpg" data-preview aria-label="森ひろきの紹介フライヤーを拡大"><img src="assets/members/hiroki.jpg" alt="森ひろきの紹介フライヤー" loading="lazy"></a><figcaption><strong>森ひろき</strong><span>@businesscontest_king 代表</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/sota.jpg" data-preview aria-label="sota kumekawaの紹介フライヤーを拡大"><img src="assets/members/sota.jpg" alt="sota kumekawaの紹介フライヤー" loading="lazy"></a><figcaption><strong>sota kumekawa</strong><span>高校生・起業家志望</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/soh.jpg" data-preview aria-label="Soh Kawabataの紹介フライヤーを拡大"><img src="assets/members/soh.jpg" alt="Soh Kawabataの紹介フライヤー" loading="lazy"></a><figcaption><strong>Soh Kawabata</strong><span>一般社団法人Returnees Hotline代表理事</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/kotaro.jpg" data-preview aria-label="大野康太郎の紹介フライヤーを拡大"><img src="assets/members/kotaro.jpg" alt="大野康太郎の紹介フライヤー" loading="lazy"></a><figcaption><strong>大野康太郎</strong><span>文化学園大学杉並高校ILコース1期生</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/takuyo.jpg" data-preview aria-label="Takuyo Nagataの紹介フライヤーを拡大"><img src="assets/members/takuyo.jpg" alt="Takuyo Nagataの紹介フライヤー" loading="lazy"></a><figcaption><strong>Takuyo Nagata</strong><span>東京大学経済学部4年</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/rikopin.jpg" data-preview aria-label="リコピンの紹介フライヤーを拡大"><img src="assets/members/rikopin.jpg" alt="リコピンの紹介フライヤー" loading="lazy"></a><figcaption><strong>リコピン</strong><span>東京農業大学3年</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/rino.jpg" data-preview aria-label="奥出凛乃の紹介フライヤーを拡大"><img src="assets/members/rino.jpg" alt="奥出凛乃の紹介フライヤー" loading="lazy"></a><figcaption><strong>奥出凛乃</strong><span>イベント会社勤務</span></figcaption></figure>
+      <figure class="member"><a href="assets/members/ichiro.jpg" data-preview aria-label="Ichiroの紹介フライヤーを拡大"><img src="assets/members/ichiro.jpg" alt="Ichiroの紹介フライヤー" loading="lazy"></a><figcaption><strong>Ichiro</strong><span>早稲田大学国際教養学部3年</span></figcaption></figure>
     </div>
   </section>
 
@@ -558,7 +626,7 @@
       <article class="tile">
         <h3>1/28フォーラム 申込（Luma）</h3>
         <p>「AI時代に志を持って生きる」中川いち朗さん講演会の申込ページ。現地・オンラインのチケットはこちら。</p>
-        <a class="btn" href="https://luma.com/6f5mgkc0" target="_blank" rel="noopener">Lumaで申し込む ↗</a>
+        <a class="btn" href="https://luma.com/6f5mgkc0">Lumaで申し込む ↗</a>
       </article>
       <article class="tile">
         <h3>CAMPFIRE クラウドファンディング</h3>
@@ -605,61 +673,65 @@
 
   <section class="page" id="tab-signups">
     <h1 class="page__title">集客状況</h1>
-    <p class="page__lead">1/28フォーラムの申込スナップショットです。</p>
+    <p class="page__lead">1/28フォーラムの申込状況です。<br><span id="signup-source" class="note" role="status">2026年12月31日 15:15時点の集計</span></p>
     <div class="stats">
-      <div class="stat"><span class="n" id="signup-total">12名</span>申込合計</div>
-      <div class="stat"><span class="n">9名</span>オンライン</div>
-      <div class="stat"><span class="n">3名</span>現地</div>
+      <div class="stat"><span class="n" data-signup-count="total">13名</span>申込合計</div>
+      <div class="stat"><span class="n" data-signup-count="online">10名</span>オンライン</div>
+      <div class="stat"><span class="n" data-signup-count="onsite">3名</span>現地</div>
       <div class="stat"><span class="n">600名</span>申込目標</div>
     </div>
+    <p id="signup-unclassified" class="note" hidden></p>
+    <div style="margin-bottom:16px;"><a class="btn" href="https://luma.com/6f5mgkc0">1/28フォーラムにLumaで申し込む ↗</a></div>
     <article class="card milestones" aria-labelledby="milestones-title">
       <h2 id="milestones-title">申込マイルストーン</h2>
-      <p class="meta">各期間の追加目標と、その日までの累計目標です。</p>
+      <p class="meta milestone-summary" id="milestone-summary">次のマイルストーンまであと37名 · 1/5（火）累計50名</p>
       <ol class="milestone-list">
         <li class="milestone">
-          <div class="milestone-info"><time datetime="2027-01-05">1/5（火）</time><strong>累計50名</strong><span class="meta">追加目標 +50名</span></div>
-          <progress max="50" value="12" aria-label="1月5日までの累計目標50名に対する進捗"></progress>
+          <div class="milestone-info"><time datetime="2027-01-05">1/5（火）</time><strong>累計50名</strong></div>
+          <progress max="50" value="13" aria-label="1月5日までの累計目標50名に対する進捗"></progress>
         </li>
         <li class="milestone">
-          <div class="milestone-info"><time datetime="2027-01-10">1/10（日）</time><strong>累計150名</strong><span class="meta">追加目標 +100名</span></div>
-          <progress max="150" value="12" aria-label="1月10日までの累計目標150名に対する進捗"></progress>
+          <div class="milestone-info"><time datetime="2027-01-10">1/10（日）</time><strong>累計150名</strong></div>
+          <progress max="150" value="13" aria-label="1月10日までの累計目標150名に対する進捗"></progress>
         </li>
         <li class="milestone">
-          <div class="milestone-info"><time datetime="2027-01-15">1/15（金）</time><strong>累計200名</strong><span class="meta">追加目標 +50名</span></div>
-          <progress max="200" value="12" aria-label="1月15日までの累計目標200名に対する進捗"></progress>
+          <div class="milestone-info"><time datetime="2027-01-15">1/15（金）</time><strong>累計250名</strong></div>
+          <progress max="250" value="13" aria-label="1月15日までの累計目標250名に対する進捗"></progress>
+        </li>
+        <li class="milestone">
+          <div class="milestone-info"><time datetime="2027-01-20">1/20（水）</time><strong>累計350名</strong></div>
+          <progress max="350" value="13" aria-label="1月20日までの累計目標350名に対する進捗"></progress>
+        </li>
+        <li class="milestone">
+          <div class="milestone-info"><time datetime="2027-01-25">1/25（月）</time><strong>累計450名</strong></div>
+          <progress max="450" value="13" aria-label="1月25日までの累計目標450名に対する進捗"></progress>
         </li>
         <li class="milestone">
           <div class="milestone-info"><time datetime="2027-01-28">1/28（木）</time><strong>累計600名</strong><span class="meta">最終目標</span></div>
-          <progress max="600" value="12" aria-label="1月28日までの累計目標600名に対する進捗"></progress>
+          <progress max="600" value="13" aria-label="1月28日までの累計目標600名に対する進捗"></progress>
         </li>
       </ol>
     </article>
     <article class="card" style="margin-bottom:16px;">
       <h2>紹介者ランキング</h2>
-      <p>1位：山元来輝（9名）</p>
+      <ol id="referral-ranking" style="list-style:none;"></ol>
+      <p id="referral-note" class="note"></p>
     </article>
-    <table>
-      <thead><tr><th>名前</th><th>チケット</th><th>紹介者</th></tr></thead>
-      <tbody>
-        <tr><td>Toki Bando</td><td>オンライン</td><td>山元来輝</td></tr>
-        <tr><td>野上咲</td><td>オンライン</td><td>山元来輝</td></tr>
-        <tr><td>阿部賢治</td><td>オンライン</td><td>山元来輝</td></tr>
-        <tr><td>今城喜子</td><td>現地</td><td>山元来輝</td></tr>
-        <tr><td>高司康平</td><td>現地</td><td>山元来輝</td></tr>
-        <tr><td>Haruto Oguro</td><td>オンライン</td><td>山元来輝</td></tr>
-        <tr><td>森涼太朗</td><td>オンライン</td><td>山元来輝</td></tr>
-        <tr><td>倉橋奈摘</td><td>オンライン</td><td>山元来輝</td></tr>
-        <tr><td>サネヤスエリ</td><td>オンライン</td><td>山元来輝</td></tr>
-        <tr><td>オカモト ハルカ</td><td>現地</td><td>（未記入）</td></tr>
-        <tr><td>広川けんしん</td><td>オンライン（学生）</td><td>（未記入）</td></tr>
-        <tr><td>木村のぞみ</td><td>オンライン</td><td>（未記入）</td></tr>
-      </tbody>
+    <h2 class="event-list-title" id="signup-roster-title">申込者一覧</h2>
+    <table aria-labelledby="signup-roster-title">
+      <thead><tr><th scope="col">名前</th><th scope="col">チケット種別</th><th scope="col">紹介者</th></tr></thead>
+      <tbody id="signup-roster"></tbody>
     </table>
-    <p class="note">※この一覧は2026年12月31日時点のスナップショットです。最新の申込状況は運営までお問い合わせください。</p>
   </section>
 </main>
-<footer>モリアゲJAPAN プラットフォーム</footer>
-<div id="modal" onclick="this.style.display='none'"><img id="modal-img" alt="メンバー紹介フライヤー拡大"></div>
+<footer>モリアゲJAPAN プラットフォーム<br>
+  <a class="text-link" href="https://www.instagram.com/moriage.japan/" target="_blank" rel="noopener">公式Instagram @moriage.japan ↗</a>
+</footer>
+<dialog id="modal" aria-label="画像プレビュー">
+  <form method="dialog"><button class="btn" type="submit" autofocus>閉じる</button></form>
+  <img id="modal-img" alt="">
+</dialog>
+<script type="module" src="signup-ui.js"></script>
 <script>
   function showTab(tab, resetScroll) {
     document.querySelectorAll('.tabs button').forEach(function(x) {
@@ -677,7 +749,7 @@
       document.getElementById('main-event').scrollIntoView();
       return;
     }
-    if (location.hash === '#schedule' || location.hash === '#signups') {
+    if (['#schedule', '#signups', '#materials'].includes(location.hash)) {
       showTab(location.hash.slice(1), true);
       return;
     }
@@ -701,10 +773,20 @@
       }
     });
   });
-  function openModal(src) {
-    document.getElementById('modal-img').src = src;
-    document.getElementById('modal').style.display = 'flex';
-  }
+  var modal = document.getElementById('modal');
+  document.querySelectorAll('a[data-preview]').forEach(function(link) {
+    link.addEventListener('click', function(event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !modal.showModal) return;
+      event.preventDefault();
+      var modalImage = document.getElementById('modal-img');
+      modalImage.src = link.href;
+      modalImage.alt = link.querySelector('img').alt || link.textContent.trim();
+      modal.showModal();
+    });
+  });
+  modal.addEventListener('click', function(event) {
+    if (event.target === modal) modal.close();
+  });
   function bindVideo(id) {
     var wrap = document.getElementById(id);
     if (!wrap) return;
@@ -720,26 +802,6 @@
     });
   }
   bindVideo('video-wrap-page');
-  var signupTotal = parseInt(document.getElementById('signup-total').textContent, 10);
-  var nextGoalFound = false;
-  document.querySelectorAll('.milestone').forEach(function(row) {
-    var progress = row.querySelector('progress');
-    var info = row.querySelector('.milestone-info');
-    var remaining = Math.max(0, progress.max - signupTotal);
-    progress.value = signupTotal;
-    if (remaining > 0 && !nextGoalFound) {
-      var badge = document.createElement('span');
-      badge.className = 'milestone-next';
-      badge.textContent = '次の目標';
-      info.appendChild(badge);
-      row.classList.add('is-next');
-      nextGoalFound = true;
-    }
-    var status = document.createElement('span');
-    status.className = 'milestone-remaining';
-    status.textContent = remaining > 0 ? 'あと' + remaining + '名' : '達成';
-    info.appendChild(status);
-  });
   var target = new Date('2027-01-28T19:00:00+09:00').getTime();
   function tick() {
     var diff = Math.max(0, target - Date.now());
