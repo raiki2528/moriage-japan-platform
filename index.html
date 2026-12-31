@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>モリアゲJAPAN プラットフォーム</title>
+<meta name="description" content="若者が若者の力で日本を盛り上げる任意団体モリアゲJAPANのプラットフォーム。スケジュール・宣伝素材・メンバー・実績・動画・申込リンクをまとめています。">
+<style>
+  :root { --red:#d92b1f; --orange:#f26d21; --dark:#2b130d; --bg:#fff7f2; --card:#ffffff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:#33231c; line-height:1.7; }
+  header.hero { background:linear-gradient(135deg,#b91c0e,#e63e1d 45%,#f5821f); color:#fff; padding:28px 16px 20px; text-align:center; }
+  header.hero img.logo { width:104px; height:104px; border-radius:50%; background:#fff; object-fit:cover; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+  header.hero h1 { font-size:1.9rem; letter-spacing:.04em; margin-top:10px; }
+  header.hero p.sub { opacity:.95; font-size:.95rem; }
+  nav.tabs { position:sticky; top:0; z-index:50; background:rgba(255,247,242,.96); backdrop-filter:blur(6px); display:flex; gap:8px; overflow-x:auto; padding:10px 12px; border-bottom:2px solid #ffd9c4; }
+  nav.tabs button { flex:0 0 auto; border:2px solid var(--orange); background:#fff; color:var(--red); font-weight:700; border-radius:999px; padding:8px 16px; font-size:.95rem; cursor:pointer; }
+  nav.tabs button.active { background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; }
+  main { max-width:980px; margin:0 auto; padding:20px 14px 60px; }
+  section.tab { display:none; }
+  section.tab.active { display:block; }
+  h2 { text-align:center; color:var(--red); font-size:1.45rem; margin:18px 0 14px; }
+  h2::after { content:""; display:block; width:64px; height:4px; border-radius:2px; background:linear-gradient(90deg,var(--red),var(--orange)); margin:8px auto 0; }
+  .card { background:var(--card); border:1px solid #ffd9c4; border-radius:16px; padding:18px; margin:12px 0; box-shadow:0 2px 10px rgba(217,43,31,.06); }
+  .forum { background:linear-gradient(135deg,#8f1307,#c22a12 55%,#e85d17); color:#fff; border:none; text-align:center; }
+  .forum h3 { font-size:1.35rem; margin:6px 0; }
+  .forum .meta { opacity:.95; font-size:.92rem; }
+  .countdown { display:flex; justify-content:center; gap:10px; margin:16px 0 6px; flex-wrap:wrap; }
+  .countdown .unit { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); border-radius:12px; min-width:70px; padding:8px 6px; }
+  .countdown .num { font-size:1.7rem; font-weight:800; display:block; line-height:1.2; }
+  .countdown .lbl { font-size:.75rem; opacity:.9; }
+  .progress-wrap { background:rgba(255,255,255,.25); border-radius:999px; height:16px; margin:14px auto 6px; max-width:520px; overflow:hidden; }
+  .progress-bar { background:#ffd23e; height:100%; border-radius:999px; }
+  .btn { display:inline-block; margin-top:12px; background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff !important; text-decoration:none; font-weight:700; padding:10px 22px; border-radius:999px; }
+  .forum .btn { background:#fff; color:var(--red) !important; }
+  .btn.ghost { background:#fff; color:var(--red) !important; border:2px solid var(--orange); }
+  .hosts { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  .host { text-align:center; width:150px; }
+  .host img { width:120px; height:120px; border-radius:50%; object-fit:cover; border:4px solid #ffb37e; background:#fff; }
+  .host strong { display:block; margin-top:8px; font-size:1.05rem; }
+  .host span { font-size:.82rem; color:#7a5a4d; }
+  .event .event-date { color:var(--red); font-weight:800; }
+  .event .event-date span { margin-left:10px; color:#7a5a4d; font-weight:600; font-size:.9rem; }
+  .event h3 { font-size:1.15rem; margin:4px 0; }
+  .event .place { color:#7a5a4d; font-size:.92rem; }
+  .empty { text-align:center; color:#7a5a4d; padding:24px; }
+  .mat { display:flex; flex-direction:column; gap:4px; }
+  .mat a.btn { align-self:flex-start; }
+  .members-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .member { background:#fff; border:1px solid #ffd9c4; border-radius:14px; overflow:hidden; text-align:center; }
+  .member img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:top; cursor:pointer; display:block; }
+  .member figcaption { padding:8px 6px 10px; }
+  .member figcaption strong { display:block; font-size:.95rem; }
+  .member figcaption span { font-size:.75rem; color:#7a5a4d; }
+  .ach .metric { color:var(--red); font-weight:800; font-size:1.1rem; }
+  .video-wrap { position:relative; padding-top:56.25%; border-radius:16px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.15); }
+  .video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; font-size:.94rem; }
+  th { background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; padding:10px; text-align:left; }
+  td { padding:9px 10px; border-bottom:1px solid #ffe4d3; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:10px 0; }
+  .stat { background:#fff; border:1px solid #ffd9c4; border-radius:14px; padding:12px 20px; text-align:center; }
+  .stat .n { font-size:1.5rem; font-weight:800; color:var(--red); display:block; }
+  .note { font-size:.8rem; color:#8a6a5c; text-align:center; margin-top:10px; }
+  footer { text-align:center; color:#8a6a5c; font-size:.82rem; padding:24px 12px 40px; }
+  #modal { display:none; position:fixed; inset:0; background:rgba(20,5,0,.85); z-index:100; align-items:center; justify-content:center; }
+  #modal img { max-width:92vw; max-height:92vh; border-radius:12px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="assets/logo.png" alt="モリアゲJAPAN ロゴ">
+  <h1>モリアゲJAPAN</h1>
+  <p class="sub">みんなのプラットフォーム</p>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="active">ホーム</button>
+  <button data-tab="schedule">スケジュール</button>
+  <button data-tab="materials">宣伝素材</button>
+  <button data-tab="members">メンバー</button>
+  <button data-tab="results">実績</button>
+  <button data-tab="videos">動画</button>
+  <button data-tab="forms">申込フォーム</button>
+  <button data-tab="signups">集客状況</button>
+</nav>
+<main>
+  <!-- ホーム -->
+  <section class="tab active" id="tab-home">
+    <div class="card forum">
+      <p class="meta">2027年1月28日（木）開場18:30／講演19:00–20:30｜東京国際フォーラム G402＋オンライン</p>
+      <h3>フォーラム「AI時代に志を持って生きる」</h3>
+      <p class="meta">講師：中川いち朗さん（元シスコシステムズ代表執行役員社長）</p>
+      <div class="countdown">
+        <div class="unit"><span class="num" id="cd-d">-</span><span class="lbl">日</span></div>
+        <div class="unit"><span class="num" id="cd-h">-</span><span class="lbl">時間</span></div>
+        <div class="unit"><span class="num" id="cd-m">-</span><span class="lbl">分</span></div>
+        <div class="unit"><span class="num" id="cd-s">-</span><span class="lbl">秒</span></div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:2%"></div></div>
+      <p>申込 12名／申込目標 600名</p>
+      <a class="btn" href="https://luma.com/6f5mgkc0" target="_blank" rel="noopener">申し込む（Luma）</a>
+    </div>
+    <div class="card">
+      <h2>活動内容</h2>
+      <p>若者が若者の力で日本を盛り上げる任意団体。若者による、若者のためのイベントを企画・運営し、志を持つ若者がつながり、学び、挑戦できる場をつくっている</p>
+      <h2>活動への思い</h2>
+      <p>日本の未来にワクワクできる若者を増やしたい。志を持ち、挑戦する若者がつながれば、日本はもっと盛り上がる。そのきっかけの場をつくり続けています</p>
+    </div>
+    <div class="card">
+      <h2>共同代表</h2>
+      <div class="hosts">
+        <div class="host"><img src="assets/raiki.jpg" alt="山元来輝"><strong>山元来輝</strong><span>共同代表／HabitAI代表</span></div>
+        <div class="host"><img src="assets/kosuke.jpg" alt="鈴木孝輔"><strong>鈴木孝輔</strong><span>共同代表／Japalent CEO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- スケジュール -->
+  <section class="tab" id="tab-schedule">
+    <h2>モリアゲJAPANのイベント</h2>
+    <article class="card event">
+      <div class="event-date">2027年1月5日（火）<span>20:00–22:00</span></div>
+      <h3>Raiki交流会</h3>
+      <p class="place">📍 早稲田駅</p>
+      <p>みんなで作って食べて、ゲームもする交流会。どなたでも参加できます（15〜20名まで）。</p>
+      <a class="btn" href="https://calendar.app.google/7tZLFuqW7Efyb3xM8" target="_blank" rel="noopener">詳細・出欠確認（Googleカレンダー）</a>
+    </article>
+<article class="card event">
+      <div class="event-date">2027年1月6日（水）<span>21:00–22:00</span></div>
+      <h3>黙々集客会</h3>
+      <p class="place">📍 Google Meet</p>
+      <p>1/28フォーラムの集客をみんなで進める会。初回は鈴木孝輔と。</p>
+      
+    </article>
+<article class="card event">
+      <div class="event-date">2027年1月8日（金）<span>19:30–22:30</span></div>
+      <h3>Ayaka帰国祭</h3>
+      <p class="place">📍 武蔵浦和レンタルスペース</p>
+      <p>モリアゲメンバーの杉山絢香さんの帰国をお祝いする会。登壇は山元来輝さん・木村のぞみさん・杉山絢香さんの3名。</p>
+      <a class="btn" href="https://tally.so/r/6DRQpO" target="_blank" rel="noopener">申し込む（Tallyフォーム）</a>
+    </article>
+<article class="card event">
+      <div class="event-date">2027年1月9日（土）<span>17:00–22:00</span></div>
+      <h3>Raiki交流会</h3>
+      <p class="place">📍 武蔵浦和レンタルスペース</p>
+      <p>みんなで作って食べて、ゲームもする交流会。どなたでも参加できます。</p>
+      <a class="btn" href="https://calendar.app.google/zQtAwafr78QK7ey59" target="_blank" rel="noopener">詳細・出欠確認（Googleカレンダー）</a>
+    </article>
+<article class="card event">
+      <div class="event-date">2027年1月10日（日）<span>21:00–22:00</span></div>
+      <h3>あべそうた Instagram Live「モリアゲJAPANについて」</h3>
+      <p class="place">📍 Instagram Live</p>
+      <p>あべそうたさんとのInstagramライブ。モリアゲJAPANについて話します。</p>
+      
+    </article>
+<article class="card event">
+      <div class="event-date">2027年1月23日（土）<span>17:00–21:00</span></div>
+      <h3>Raiki交流会</h3>
+      <p class="place">📍 武蔵浦和駅</p>
+      <p>みんなで作って食べて、ゲームもする交流会。どなたでも参加できます。</p>
+      <a class="btn" href="https://calendar.app.google/DGuTahf8FqiTwS8r5" target="_blank" rel="noopener">詳細・出欠確認（Googleカレンダー）</a>
+    </article>
+<article class="card event">
+      <div class="event-date">2027年1月28日（木）<span>開場18:30／講演19:00–20:30</span></div>
+      <h3>フォーラム「AI時代に志を持って生きる」</h3>
+      <p class="place">📍 東京国際フォーラム G402＋オンライン</p>
+      <p>講師は中川いち朗さん（元シスコシステムズ代表執行役員社長）。現地：大学生以上 ¥2,000／高校生 ¥1,000、オンライン：¥1,000／学生無料。書籍付きチケットあり。申込はLumaから。</p>
+      <a class="btn" href="https://luma.com/6f5mgkc0" target="_blank" rel="noopener">申し込む（Luma）</a>
+    </article>
+<article class="card event">
+      <div class="event-date">2027年1月31日（日）<span>18:00–22:00</span></div>
+      <h3>モリアゲJAPAN 交流会</h3>
+      <p class="place">📍 武蔵浦和駅</p>
+      <p>作って食べる交流会。場所代 ¥2,000。</p>
+      <a class="btn" href="https://calendar.app.google/PXcq5LrUCPKJ6TV16" target="_blank" rel="noopener">詳細・出欠確認（Googleカレンダー）</a>
+    </article>
+    <h2>メンバーが募集したイベント</h2>
+    <p class="empty">現在募集中のイベントはありません</p>
+  </section>
+
+  <!-- 宣伝素材 -->
+  <section class="tab" id="tab-materials">
+    <h2>宣伝素材</h2>
+    <div class="card mat">
+      <h3>スポンサー提案資料 v5（企業向け）</h3>
+      <p>企業向けのスポンサー提案資料（最終版・18ページ）。プランはブロンズ ¥30,000／シルバー ¥50,000／ゴールド ¥100,000。</p>
+      <a class="btn" href="assets/docs/sponsor-general.pdf" target="_blank" rel="noopener">PDFを開く</a>
+    </div>
+    <div class="card mat">
+      <h3>スポンサー提案資料 v5（個人向け）</h3>
+      <p>個人向けのスポンサー提案資料（最終版・9ページ）。個人プラン ¥3,000／¥5,000／¥10,000。</p>
+      <a class="btn" href="assets/docs/sponsor-personal.pdf" target="_blank" rel="noopener">PDFを開く</a>
+    </div>
+    <div class="card mat">
+      <h3>メンバー募集フライヤー</h3>
+      <p>モリアゲメンバー募集用のフライヤー。興味のある人がいたら声をかけてください。</p>
+      <a class="btn" href="assets/docs/recruit-flyer.pdf" target="_blank" rel="noopener">PDFを開く</a>
+    </div>
+    <div class="card mat">
+      <h3>メンバー紹介資料</h3>
+      <p>モリアゲメンバー一人ずつの紹介フライヤー（赤／オレンジ版）。「メンバー」タブからも一人ずつ確認できます。</p>
+      <a class="btn" href="assets/docs/member-profiles.pdf" target="_blank" rel="noopener">PDFを開く</a>
+    </div>
+    <div class="card mat">
+      <h3>1/28フォーラム 告知文セット</h3>
+      <p>告知に使える案内文です。申込先はLuma（https://luma.com/6f5mgkc0）、料金は現行の内容に読み替えてご利用ください。必要な人は運営（山元来輝）まで。</p>
+    </div>
+  </section>
+
+  <!-- メンバー -->
+  <section class="tab" id="tab-members">
+    <h2>共同代表</h2>
+    <div class="hosts">
+      <div class="host"><img src="assets/raiki.jpg" alt="山元来輝"><strong>山元来輝</strong><span>共同代表／HabitAI代表</span></div>
+      <div class="host"><img src="assets/kosuke.jpg" alt="鈴木孝輔"><strong>鈴木孝輔</strong><span>共同代表／Japalent CEO</span></div>
+    </div>
+    <h2>モリアゲメンバー（31名）</h2>
+    <div class="members-grid">
+<figure class="member">
+      <img src="assets/members/nana.jpg" alt="伊勢上奈々の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>伊勢上奈々</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/kenji.jpg" alt="阿部賢治の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>阿部賢治</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/karin.jpg" alt="青谷かりんの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>青谷かりん</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/ayaka.jpg" alt="杉山絢香の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>杉山絢香</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/nozomi.jpg" alt="木村のぞみの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>木村のぞみ</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/takuya.jpg" alt="古賀拓也の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>古賀拓也</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/ryusei.jpg" alt="蛭田流星の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>蛭田流星</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/mizuki.jpg" alt="梅田みずきの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>梅田みずき</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/airi.jpg" alt="松本愛里の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>松本愛里</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/koichi.jpg" alt="原光一の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>原光一</strong><span>Notionアンバサダー／不動産仲介</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/hito.jpg" alt="岩佐ひとの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>岩佐ひと</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/kenshin.jpg" alt="広川けんしんの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>広川けんしん</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/takuto.jpg" alt="野呂拓翔の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>野呂拓翔</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/kohei.jpg" alt="高司康平の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>高司康平</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/takahiko.jpg" alt="佐久間高彦の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>佐久間高彦</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/yuki.jpg" alt="Yuki Yoshidaの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>Yuki Yoshida</strong></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/kiko.jpg" alt="今城喜子の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>今城喜子</strong><span>甲南女子大学・医療栄養学部</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/taisei.jpg" alt="Taisei OKAMOTOの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>Taisei OKAMOTO</strong><span>鹿児島大学／(株)The Beginning CEO</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/sosuke.jpg" alt="岸田宗将の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>岸田宗将</strong><span>太陽の応援団 団長・360YUMEMI総合ディレクター</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/himi.jpg" alt="三村陽海の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>三村陽海</strong><span>学生団体BeLong共同代表</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/tokiyo.jpg" alt="Tokiyo Nishizawaの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>Tokiyo Nishizawa</strong><span>Ensign College／EdFuture</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/saki.jpg" alt="野上咲の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>野上咲</strong><span>Ensign College</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/shogo.jpg" alt="高山翔伍の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>高山翔伍</strong><span>東京理科大学</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/hiroki.jpg" alt="森ひろきの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>森ひろき</strong><span>@businesscontest_king 代表</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/sota.jpg" alt="sota kumekawaの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>sota kumekawa</strong><span>高校生・起業家志望</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/soh.jpg" alt="Soh Kawabataの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>Soh Kawabata</strong><span>一般社団法人Returnees Hotline代表理事</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/kotaro.jpg" alt="大野康太郎の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>大野康太郎</strong><span>文化学園大学杉並高校ILコース1期生</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/takuyo.jpg" alt="Takuyo Nagataの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>Takuyo Nagata</strong><span>東京大学経済学部4年</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/rikopin.jpg" alt="リコピンの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>リコピン</strong><span>東京農業大学3年</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/rino.jpg" alt="奥出凛乃の紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>奥出凛乃</strong><span>イベント会社勤務</span></figcaption>
+    </figure>
+<figure class="member">
+      <img src="assets/members/ichiro.jpg" alt="Ichiroの紹介フライヤー" loading="lazy" onclick="openModal(this.src)">
+      <figcaption><strong>Ichiro</strong><span>早稲田大学国際教養学部3年</span></figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <!-- 実績 -->
+  <section class="tab" id="tab-results">
+    <h2>これまでの実績</h2>
+    <div class="card ach">
+      <p class="metric">参加者35名以上／満足度4.87</p>
+      <h3>第1回モリアゲJAPAN（2026年11月16日）</h3>
+      <p>白旗和朗さんを迎えた第1回。志を持つ若者が集まりました。</p>
+    </div>
+    <div class="card ach">
+      <p class="metric">申込30名／参加26名</p>
+      <h3>LinkedIn講座（古賀拓也さんと共催）（2026年12月26日）</h3>
+      <p>無料・Google Meet開催。アンケート18件すべてが「満足」以上でした。シリーズ化して月1回〜隔月で継続予定。</p>
+    </div>
+    <div class="card ach">
+      <p class="metric">コミュニティパートナー</p>
+      <h3>TORYUMON TOKYO 2026（2026年12月19日）</h3>
+      <p>U25スタートアップカンファレンスにコミュニティパートナーとして参画し、当日スタッフも務めました。</p>
+    </div>
+  </section>
+
+  <!-- 動画 -->
+  <section class="tab" id="tab-videos">
+    <h2>動画</h2>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/VSdoV1BzUwY" title="モリアゲJAPAN｜イベント告知×インタビュー" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <p style="margin-top:10px;">モリアゲJAPAN｜イベント告知×インタビュー（鈴木孝輔さんのチャンネル「リモート出稼ぎ大学 BY こうすけ」）</p>
+  </section>
+
+  <!-- 申込フォーム -->
+  <section class="tab" id="tab-forms">
+    <h2>申込フォーム・リンク</h2>
+    <div class="card mat">
+      <h3>1/28フォーラム 申込（Luma）</h3>
+      <p>「AI時代に志を持って生きる」中川いち朗さん講演会の申込ページ。現地・オンラインのチケットはこちら。</p>
+      <a class="btn" href="https://luma.com/6f5mgkc0" target="_blank" rel="noopener">申込ページを開く</a>
+    </div>
+    <div class="card mat">
+      <h3>CAMPFIRE クラウドファンディング</h3>
+      <p>モリアゲJAPANの活動支援プロジェクト。個人プラン ¥3,000〜／企業プラン ¥30,000〜。</p>
+      <a class="btn" href="https://camp-fire.jp/projects/1001375" target="_blank" rel="noopener">CAMPFIREを開く</a>
+    </div>
+  </section>
+
+  <!-- 集客状況 -->
+  <section class="tab" id="tab-signups">
+    <h2>集客状況（1/28フォーラム）</h2>
+    <div class="stats">
+      <div class="stat"><span class="n">12名</span>申込合計</div>
+      <div class="stat"><span class="n">9名</span>オンライン</div>
+      <div class="stat"><span class="n">3名</span>現地</div>
+      <div class="stat"><span class="n">600名</span>申込目標</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px;">紹介者ランキング</h3>
+      <p>1位：山元来輝（9名）</p>
+    </div>
+    <table>
+      <thead><tr><th>名前</th><th>チケット</th><th>紹介者</th></tr></thead>
+      <tbody>
+<tr><td>Toki Bando</td><td>オンライン</td><td>山元来輝</td></tr>
+<tr><td>野上咲</td><td>オンライン</td><td>山元来輝</td></tr>
+<tr><td>阿部賢治</td><td>オンライン</td><td>山元来輝</td></tr>
+<tr><td>今城喜子</td><td>現地</td><td>山元来輝</td></tr>
+<tr><td>高司康平</td><td>現地</td><td>山元来輝</td></tr>
+<tr><td>Haruto Oguro</td><td>オンライン</td><td>山元来輝</td></tr>
+<tr><td>森涼太朗</td><td>オンライン</td><td>山元来輝</td></tr>
+<tr><td>倉橋奈摘</td><td>オンライン</td><td>山元来輝</td></tr>
+<tr><td>サネヤスエリ</td><td>オンライン</td><td>山元来輝</td></tr>
+<tr><td>オカモト ハルカ</td><td>現地</td><td>（未記入）</td></tr>
+<tr><td>広川けんしん</td><td>オンライン（学生）</td><td>（未記入）</td></tr>
+<tr><td>木村のぞみ</td><td>オンライン</td><td>（未記入）</td></tr>
+      </tbody>
+    </table>
+    <p class="note">※この一覧は2026年12月31日時点のスナップショットです。最新の申込状況は運営までお問い合わせください。</p>
+  </section>
+</main>
+<footer>モリアゲJAPAN プラットフォーム</footer>
+<div id="modal" onclick="this.style.display='none'"><img id="modal-img" alt="メンバー紹介フライヤー拡大"></div>
+<script>
+  document.querySelectorAll('nav.tabs button').forEach(function(b) {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('nav.tabs button').forEach(function(x) { x.classList.remove('active'); });
+      document.querySelectorAll('section.tab').forEach(function(x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      document.getElementById('tab-' + b.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  function openModal(src) {
+    document.getElementById('modal-img').src = src;
+    document.getElementById('modal').style.display = 'flex';
+  }
+  var target = new Date('2027-01-28T19:00:00+09:00').getTime();
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = h;
+    document.getElementById('cd-m').textContent = m;
+    document.getElementById('cd-s').textContent = s;
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
